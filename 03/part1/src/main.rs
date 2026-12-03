@@ -48,8 +48,9 @@ fn get_input(path: String) -> Result<Vec<Vec<Tile>>> {
     Ok(res)
 }
 
-fn check_sqares(field: &[Vec<Tile>], line: usize, col: usize) -> u32 {
+fn check_squares(field: &[Vec<Tile>], line: usize, col: usize) -> u32 {
     let mut res = 0;
+    // I'm not gonna bother explaing *how*, but the math in the loop def is to ensue we stay in-bounds
     for i in 1..cmp::min(field[line].len() - (col), field.len() - line) {
         if field[line][col + i] == Tile::Tree
             && field[line + i][col] == Tile::Tree
@@ -81,7 +82,7 @@ fn main() {
     for i in 0..(field.len() - 1) {
         for j in 0..field[i].len() {
             if field[i][j] == Tile::Tree {
-                res += check_sqares(&field, i, j)
+                res += check_squares(&field, i, j)
             }
         }
     }
