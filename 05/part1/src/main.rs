@@ -1,5 +1,10 @@
 use std::{
-    collections::BTreeMap, fmt::Display, format, fs::File, io::{BufReader, Error, Read, Result}, println,
+    collections::BTreeMap,
+    fmt::Display,
+    format,
+    fs::File,
+    io::{BufReader, Read, Result},
+    println,
 };
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq)]
@@ -78,11 +83,6 @@ fn get_input(path: String) -> Result<Vec<Button>> {
     Ok(a.map(Button::from).collect())
 }
 
-struct ButtonCombination {
-    combination: Vec<Button>,
-    result: u32,
-}
-
 /// test button combinations and returns sum
 fn test_buttons(
     base: u32,
@@ -132,16 +132,15 @@ fn main() {
 
     let mut sum = 0;
 
-    for (val, comb) in all_combinations{
+    for (val, comb) in all_combinations {
         println!(
-                "{:0>3} : {}",
-                val,
-                comb
-                    .iter()
-                    .map(Button::to_string)
-                    .collect::<Vec<String>>()
-                    .join("")
-            );
+            "{:0>3} : {}",
+            val,
+            comb.iter()
+                .map(Button::to_string)
+                .collect::<Vec<String>>()
+                .join("")
+        );
         sum += val;
     }
     println!("\nTotal Sum = {}", sum);
